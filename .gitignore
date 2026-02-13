@@ -1,0 +1,10 @@
+# Ignore node_modules in all subfolders
+node_modules/
+
+# Ignore environment files everywhere
+.env
+**/.env
+
+# macOS files
+.DS_Store
+**/.DS_Store

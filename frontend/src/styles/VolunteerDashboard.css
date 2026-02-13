@@ -1,0 +1,332 @@
+:root{
+  --blue:#2f45ff;
+  --blueBorder:#2f45ff;
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --text:#0b0f19;
+  --muted:#6b7280;
+  --radius:14px;
+}
+
+.vd-page{
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* ===== Top bar ===== */
+.vd-topbar{
+  height:64px;
+  background:var(--blue);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 22px;
+}
+
+.vd-brand{
+  font-weight:800;
+  font-size:22px;
+  letter-spacing:.2px;
+}
+
+.vd-nav{
+  display:flex;
+  gap:22px;
+  align-items:center;
+  font-weight:700;
+}
+
+.vd-nav a{
+  color:#fff;
+  text-decoration:none;
+  padding:10px 14px;
+  border-radius:10px;
+  opacity:.95;
+}
+
+.vd-nav a:hover{
+  background:rgba(255,255,255,.12);
+}
+
+.vd-nav a.active{
+  background:rgba(255,255,255,.18);
+}
+
+/* icons on right */
+.vd-icons{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.vd-icon-btn{
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  background:rgba(255,255,255,.14);
+  border:0;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+}
+
+.vd-icon-btn:hover{
+  background:rgba(255,255,255,.20);
+}
+
+.vd-icon-grid,
+.vd-icon-bell,
+.vd-icon-user{
+  width:18px;
+  height:18px;
+  display:inline-block;
+  background-size:contain;
+  background-repeat:no-repeat;
+}
+
+/* inline SVG icons (white) */
+.vd-icon-grid{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='7' height='7'/%3E%3Crect x='14' y='3' width='7' height='7'/%3E%3Crect x='3' y='14' width='7' height='7'/%3E%3Crect x='14' y='14' width='7' height='7'/%3E%3C/svg%3E");
+}
+
+.vd-icon-bell{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 24 24'%3E%3Cpath d='M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11a6 6 0 1 0-12 0v5L4 18v1h16v-1l-2-2z'/%3E%3C/svg%3E");
+}
+
+.vd-icon-user{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 24 24'%3E%3Cpath d='M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.33 0-8 2.17-8 5v1h16v-1c0-2.83-3.67-5-8-5z'/%3E%3C/svg%3E");
+}
+
+/* ===== Page container ===== */
+.vd-container{
+  max-width:1080px;
+  margin:22px auto 40px;
+  padding:0 18px;
+}
+
+/* welcome header like Figma */
+.vd-welcome{
+  font-size:44px;
+  font-weight:900;
+  margin:18px 0 2px;
+  text-align:left;
+}
+
+.vd-subtitle{
+  margin:0 0 14px;
+  color:var(--muted);
+  font-weight:600;
+  font-style:italic;
+}
+
+/* ===== Grid layout ===== */
+.vd-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:18px;
+  margin-top:10px;
+}
+
+@media (max-width: 900px){
+  .vd-grid{ grid-template-columns:1fr; }
+}
+
+.vd-left,
+.vd-right{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+/* ===== Cards ===== */
+.vd-card{
+  background:var(--card);
+  border:2px solid var(--blueBorder);
+  border-radius:var(--radius);
+  padding:16px 18px 16px;
+}
+
+.vd-card-title{
+  font-size:22px;
+  font-weight:900;
+  text-align:center;
+  margin:0 0 10px;
+  color:var(--blue);
+}
+
+.vd-pilltext{
+  color:var(--muted);
+  font-size:14px;
+  text-align:center;
+  margin:-6px 0 10px;
+}
+
+/* Buttons */
+.vd-btn{
+  border:none;
+  border-radius:10px;
+  padding:10px 18px;
+  font-weight:800;
+  cursor:pointer;
+  line-height:1;
+}
+
+.vd-btn-black{
+  background:#0b0f19;
+  color:#fff;
+}
+
+.vd-btn-grey{
+  background:#6b7280;
+  color:#fff;
+}
+
+.vd-btn-row{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  margin-top:12px;
+}
+
+/* ===== Assigned newcomer block ===== */
+.vd-assigned{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+}
+
+.vd-avatar{
+  width:54px;
+  height:54px;
+  border-radius:999px;
+  border:2px solid var(--blueBorder);
+  background:#eef2ff;
+}
+
+.vd-name{
+  font-size:22px;
+  font-weight:900;
+  margin:0;
+}
+
+.vd-meta{
+  margin:6px 0 0;
+  color:var(--text);
+  font-weight:600;
+  font-size:14px;
+}
+
+/* ===== Upcoming sessions block ===== */
+.vd-row{
+  display:flex;
+  gap:14px;
+  align-items:center;
+}
+
+.vd-calendar{
+  width:52px;
+  height:52px;
+  border-radius:14px;
+  border:2px solid #111;
+  background:#fff;
+}
+
+.vd-upcoming-lines{
+  font-weight:900;
+  font-size:18px;
+  margin:0;
+}
+
+/* ===== Session requests list ===== */
+.vd-topspace{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.vd-mini{
+  border:2px solid var(--blueBorder);
+  border-radius:12px;
+  padding:12px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+  background:#fff;
+}
+
+.vd-mini:last-child{
+  margin-bottom:0;
+}
+
+.vd-mini-left{
+  min-width:0;
+}
+
+.vd-mini-title{
+  font-weight:900;
+  color:var(--blue);
+  font-style:italic;
+  margin:0;
+}
+
+.vd-mini-sub{
+  color:var(--blue);
+  font-weight:800;
+  font-style:italic;
+  margin:2px 0 0;
+}
+
+.vd-mini-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+
+/* ===== Resources ===== */
+.vd-links{
+  list-style:none;
+  padding:0;
+  margin:2px 0 0;
+}
+
+.vd-links li{
+  margin:10px 0;
+}
+
+/* Use buttons instead of <a href="#"> to avoid ESLint warning */
+.vd-linkbtn{
+  background:none;
+  border:none;
+  padding:0;
+  cursor:pointer;
+  text-decoration:underline;
+  font:inherit;
+  color:var(--text);
+  font-weight:700;
+}
+
+.vd-linkbtn:hover{
+  color:#000;
+}
+
+/* ===== States ===== */
+.vd-smallstate{
+  color:#b91c1c;
+  font-weight:700;
+  margin:0;
+  font-size:13px;
+}
+
+.vd-loading{
+  color:var(--muted);
+  font-weight:700;
+  margin:0;
+  font-size:13px;
+}
