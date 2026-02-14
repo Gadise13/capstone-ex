@@ -1,69 +1,71 @@
-import React, { useEffect, useState } from "react";
-import { getMyProfile } from "../api/profile";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import axios from "axios";
+import "./NewcomerDashboard.css";
 
-export default function NewcomerDashboard() {
+const NewcomerDashboard = () => {
   const [profile, setProfile] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [match, setMatch] = useState([]);
+  const [schedule, setSchedule] = useState([]);
+
+  const token = localStorage.getItem("token");
 
   useEffect(() => {
-    (async () => {
-      try {
-        const data = await getMyProfile();
-        setProfile(data);
-      } catch (err) {
-        setError("Failed to load profile");
-      } finally {
-        setLoading(false);
-      }
-    })();
+    const headers = { Authorization: `Bearer ${token}` };
+
+    axios.get("/api/dashboard/newcomer/profile", { headers })
+      .then(res => setProfile(res.data))
+      .catch(err => console.error(err));
+
+    axios.get("/api/dashboard/newcomer/match", { headers })
+      .then(res => setMatch(res.data))
+      .catch(err => console.error(err));
+
+    axios.get("/api/dashboard/newcomer/schedule", { headers })
+      .then(res => setSchedule(res.data))
+      .catch(err => console.error(err));
   }, []);
 
-  if (loading) return <div className="container">Loading dashboard...</div>;
-  if (error) return <div className="container text-danger">{error}</div>;
-
   return (
-    <div className="container py-4">
-      <h2>Welcome, {profile.first_name} {profile.last_name}</h2>
-      <p className="text-muted">{profile.email}</p>
+    <div className="dashboard-container">
+      <h1 className="dashboard-title">Welcome, {profile ? profile.name : "Newcomer"}</h1>
 
-      <div className="card shadow-sm my-3">
-        <div className="card-body">
-          <h4>Your Profile</h4>
-          <p><strong>Location:</strong> {profile.location}</p>
+      {profile && (
+        <div className="card profile-card">
+          <h2>Profile</h2>
+          <p><strong>Name:</strong> {profile.name}</p>
+          <p><strong>Email:</strong> {profile.email}</p>
           <p><strong>Language Level:</strong> {profile.language_level}</p>
-          <p><strong>Native Language:</strong> {profile.native_language}</p>
-          <p><strong>Availability:</strong> {profile.availability || "Not specified"}</p>
           <p><strong>Bio:</strong> {profile.bio}</p>
-
-          <img
-            src={profile.profile_picture_url || "https://via.placeholder.com/120"}
-            alt="profile"
-            className="mt-3 rounded-circle"
-            width={120}
-            height={120}
-            style={{ objectFit: "cover" }}
-          />
-
-          <div className="mt-3 d-flex gap-2">
-            <Link to="/profile" className="btn btn-outline-secondary">View Profile</Link>
-            <Link to="/profile/edit" className="btn btn-primary">Edit Profile</Link>
-          </div>
         </div>
+      )}
+
+      <div className="card match-card">
+        <h2>Match</h2>
+        {match.length > 0 ? (
+          match.map((m, i) => (
+            <p key={i}><strong>Status:</strong> {m.status}</p>
+          ))
+        ) : (
+          <p>No match assigned yet</p>
+        )}
       </div>
 
-      <div className="card shadow-sm">
-        <div className="card-body">
-          <h4>Quick Actions</h4>
-          <Link to="/matching" className="btn btn-outline-primary w-100 my-1">
-            Find a Volunteer Match
-          </Link>
-          <Link to="/sessions" className="btn btn-outline-success w-100 my-1">
-            View Your Sessions
-          </Link>
-        </div>
+      <div className="card schedule-card">
+        <h2>Upcoming Sessions</h2>
+        {schedule.length > 0 ? (
+          schedule.map((s, i) => (
+            <div key={i} className="session-item">
+              <p><strong>Date:</strong> {s.session_date}</p>
+              <p><strong>Time:</strong> {s.session_time}</p>
+              <p><strong>Status:</strong> {s.status}</p>
+            </div>
+          ))
+        ) : (
+          <p>No sessions scheduled</p>
+        )}
       </div>
     </div>
   );
-}
+};
+
+export default NewcomerDashboard;
